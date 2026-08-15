@@ -9,6 +9,7 @@ export async function prepareApplication() {
   const startupDialogButtons = [
     $('id=com.android.permissioncontroller:id/permission_allow_button'),
     $('id=com.android.permissioncontroller:id/permission_allow_foreground_only_button'),
+    $('id=android:id/aerr_close'),
     $('android=new UiSelector().resourceId("android:id/aerr_wait").packageName("android")'),
     $('android=new UiSelector().resourceId("android:id/button1").packageName("android")'),
   ];
