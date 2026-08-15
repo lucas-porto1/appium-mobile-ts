@@ -1,6 +1,8 @@
-# Appium Mobile TypeScript Reference
+# Appium Mobile — TypeScript Reference
 
-[![Mobile Tests](https://github.com/lucas-porto1/appium-mobile-ts/actions/workflows/mobile-tests.yml/badge.svg?branch=main)](https://github.com/lucas-porto1/appium-mobile-ts/actions/workflows/mobile-tests.yml)
+[![CI](https://github.com/lucas-porto1/appium-mobile-ts/actions/workflows/mobile-tests.yml/badge.svg?branch=main)](https://github.com/lucas-porto1/appium-mobile-ts/actions/workflows/mobile-tests.yml)
+
+_Part of [Lucas Porto's QA Automation Reference Collection](https://github.com/lucas-porto1): QA-first templates built for readability, reproducibility, and sustainable maintenance._
 
 A reusable Android mobile test automation template built with TypeScript, WebdriverIO, Appium, UiAutomator2, Mocha, and Screen Objects.
 
