@@ -8,7 +8,7 @@ const { hostname, path: serverPath, port, protocol } = environment.appiumServer;
 
 export const config: WebdriverIO.Config = {
   runner: 'local',
-  specs: ['./tests/specs/**/*.e2e.ts'],
+  specs: ['./tests/specs/**/*.spec.ts'],
   maxInstances: 1,
   protocol,
   hostname,
@@ -65,6 +65,7 @@ export const config: WebdriverIO.Config = {
   mochaOpts: {
     ui: 'bdd',
     timeout: 60_000,
+    forbidOnly: Boolean(process.env.CI),
     retries: process.env.CI ? 1 : 0,
   },
   beforeTest: prepareApplication,

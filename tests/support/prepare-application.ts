@@ -1,13 +1,7 @@
 import { $, browser } from '@wdio/globals';
 
 import { environment } from '../../config/environment.js';
-
-async function homeScreenIsDisplayed() {
-  const homeElements = [$('~App'), $('~Views')];
-  const displayedElements = await Promise.all(homeElements.map((element) => element.isDisplayed()));
-
-  return displayedElements.some(Boolean);
-}
+import homeScreen from '../screenobjects/home.screen.js';
 
 export async function prepareApplication() {
   await browser.launchApp({ appId: environment.appPackage });
@@ -15,13 +9,13 @@ export async function prepareApplication() {
   const startupDialogButtons = [
     $('id=com.android.permissioncontroller:id/permission_allow_button'),
     $('id=com.android.permissioncontroller:id/permission_allow_foreground_only_button'),
-    $('id=android:id/aerr_wait'),
-    $('id=android:id/button1'),
+    $('android=new UiSelector().resourceId("android:id/aerr_wait").packageName("android")'),
+    $('android=new UiSelector().resourceId("android:id/button1").packageName("android")'),
   ];
 
   await browser.waitUntil(
     async () => {
-      if (await homeScreenIsDisplayed()) {
+      if (await homeScreen.isDisplayed()) {
         return true;
       }
 

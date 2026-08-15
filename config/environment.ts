@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import path from 'node:path';
 
 import dotenv from 'dotenv';
@@ -33,16 +34,23 @@ function appiumServer() {
   };
 }
 
+function applicationPath() {
+  const appPath = path.resolve(environmentVariable('APP_PATH', 'apps/ApiDemos-debug.apk'));
+
+  if (!existsSync(appPath)) {
+    throw new Error(`Application not found at ${appPath}. Run \`npm run setup:app\` first.`);
+  }
+
+  return appPath;
+}
+
 export const environment = Object.freeze({
   appiumServer: appiumServer(),
   deviceName: environmentVariable('ANDROID_DEVICE_NAME', 'Android Emulator'),
   deviceUdid: environmentVariable('ANDROID_UDID', 'emulator-5554'),
-  appPath: path.resolve(environmentVariable('APP_PATH', 'apps/ApiDemos-debug.apk')),
+  appPath: applicationPath(),
   appPackage: environmentVariable('ANDROID_APP_PACKAGE', 'io.appium.android.apis'),
-  appActivity: environmentVariable(
-    'ANDROID_APP_ACTIVITY',
-    'io.appium.android.apis.ApiDemos',
-  ),
+  appActivity: environmentVariable('ANDROID_APP_ACTIVITY', 'io.appium.android.apis.ApiDemos'),
   elementTimeoutMs: positiveNumber('ELEMENT_TIMEOUT_SECONDS', 20) * 1000,
   newCommandTimeoutSeconds: positiveNumber('NEW_COMMAND_TIMEOUT_SECONDS', 120),
 });

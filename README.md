@@ -1,8 +1,17 @@
-# Appium Mobile TypeScript
+# Appium Mobile TypeScript Reference
 
 A reusable Android mobile test automation template built with TypeScript, WebdriverIO, Appium, UiAutomator2, Mocha, and Screen Objects.
 
 The project favors a familiar industry stack and a straightforward structure that QA engineers can extend without carrying unnecessary framework code. It uses the official [Appium ApiDemos](https://github.com/appium/android-apidemos) application as its test target.
+
+## Design principles
+
+- Keep specs focused on behavior and assertions.
+- Keep selectors and reusable interactions inside Screen Objects.
+- Wait for observable application state instead of using fixed sleeps.
+- Read machine- and environment-specific values from `.env`.
+- Run sequentially when only one local emulator is available.
+- Keep retries and failure evidence visible so flaky behavior is not hidden.
 
 ## Stack
 
@@ -10,7 +19,7 @@ The project favors a familiar industry stack and a straightforward structure tha
 - WebdriverIO 9 test runner and assertions
 - Appium 3 with the UiAutomator2 driver
 - Mocha BDD test syntax
-- ESLint and TypeScript static checks
+- ESLint, Prettier, and TypeScript static checks
 - JUnit reports, screenshots, page source, Appium logs, and Android logcat evidence
 - GitHub Actions with a real Android emulator
 - Dependabot scheduled every six months
@@ -36,7 +45,11 @@ WebdriverIO is used as the Appium client and runner because it provides first-cl
 │   ├── specs/                    # Business-readable test scenarios
 │   └── support/                  # Cross-cutting test support
 ├── .env.example
+├── .prettierignore
+├── .prettierrc.json
 ├── eslint.config.mjs
+├── package.json
+├── package-lock.json
 ├── tsconfig.json
 └── wdio.conf.ts                  # Runner, device, Appium, retry, and report config
 ```
@@ -69,11 +82,11 @@ The repository expects the standard Android variables to be configured:
 Install the dependencies and download the verified demo APK:
 
 ```bash
-npm install
+npm ci
 npm run setup:app
 ```
 
-The local `.env` is already configured for an emulator at `emulator-5554`. When starting from a fresh clone, create it from the example:
+Create the local `.env` from the committed example. The file is ignored by Git and can be adjusted for the selected device:
 
 ```bash
 cp .env.example .env
@@ -85,7 +98,7 @@ On PowerShell:
 Copy-Item .env.example .env
 ```
 
-Create an emulator in Android Studio's Device Manager, or start an existing one. For the emulator used while developing this template:
+Create an emulator in Android Studio's Device Manager, or start an existing one. This template was developed with a Pixel 6, Android API 35, x86_64 emulator named `Appium_API_35`:
 
 ```powershell
 emulator -avd Appium_API_35
@@ -118,13 +131,19 @@ The WebdriverIO Appium Service starts and stops the local Appium server automati
 Run one spec:
 
 ```bash
-npm run test:spec -- tests/specs/controls.e2e.ts
+npm run test:spec -- tests/specs/controls.spec.ts
 ```
 
-Run static validation without a device:
+Run linting, formatting validation, and type checking without a device:
 
 ```bash
 npm run check
+```
+
+Format the project:
+
+```bash
+npm run format
 ```
 
 Start Appium manually only when another tool, such as Appium Inspector, needs to connect to it:
@@ -137,16 +156,16 @@ npm run appium:start
 
 Runtime values live in `.env` and are read by `config/environment.ts`:
 
-| Variable | Purpose | Default example |
-| --- | --- | --- |
-| `APPIUM_SERVER_URL` | Local Appium server address | `http://127.0.0.1:4723` |
-| `ANDROID_DEVICE_NAME` | Capability name for the target device | `Android Emulator` |
-| `ANDROID_UDID` | Exact device identifier from `adb devices` | `emulator-5554` |
-| `APP_PATH` | APK path relative to the project | `apps/ApiDemos-debug.apk` |
-| `ANDROID_APP_PACKAGE` | Android application package | `io.appium.android.apis` |
-| `ANDROID_APP_ACTIVITY` | Android launch activity | `io.appium.android.apis.ApiDemos` |
-| `ELEMENT_TIMEOUT_SECONDS` | Default element wait | `20` |
-| `NEW_COMMAND_TIMEOUT_SECONDS` | Appium idle session timeout | `120` |
+| Variable                      | Purpose                                    | Default example                   |
+| ----------------------------- | ------------------------------------------ | --------------------------------- |
+| `APPIUM_SERVER_URL`           | Local Appium server address                | `http://127.0.0.1:4723`           |
+| `ANDROID_DEVICE_NAME`         | Capability name for the target device      | `Android Emulator`                |
+| `ANDROID_UDID`                | Exact device identifier from `adb devices` | `emulator-5554`                   |
+| `APP_PATH`                    | APK path relative to the project           | `apps/ApiDemos-debug.apk`         |
+| `ANDROID_APP_PACKAGE`         | Android application package                | `io.appium.android.apis`          |
+| `ANDROID_APP_ACTIVITY`        | Android launch activity                    | `io.appium.android.apis.ApiDemos` |
+| `ELEMENT_TIMEOUT_SECONDS`     | Default element wait                       | `20`                              |
+| `NEW_COMMAND_TIMEOUT_SECONDS` | Appium idle session timeout                | `120`                             |
 
 Keep `.env` local. Commit only `.env.example`, never credentials or cloud-device access keys.
 
@@ -164,7 +183,7 @@ CI retries a failed Mocha test once and emits a GitHub warning when it passes on
 
 ## CI
 
-GitHub Actions installs the pinned Node runtime, dependencies, and verified APK; runs lint and type checking; starts an Android API 35 emulator; and executes the tests. The startup hook brings the configured app to the foreground and clears known Android startup dialogs that can appear on a fresh emulator. Reports and failure evidence are uploaded as workflow artifacts.
+GitHub Actions installs the pinned Node runtime, dependencies, and verified APK; runs linting, formatting validation, and type checking; starts an Android API 35 emulator; and executes the tests. The startup hook brings the configured app to the foreground and clears known Android startup dialogs that can appear on a fresh emulator. Reports and failure evidence are uploaded as workflow artifacts.
 
 No repository secret is required for the public ApiDemos application. Real projects should store cloud-device credentials and application secrets in GitHub Actions secrets and map them to environment variables in the workflow.
 
@@ -179,6 +198,10 @@ For a new feature:
 5. Run `npm run check` and the relevant spec before opening a pull request.
 
 Keep `maxInstances: 1` when one emulator is available. Parallel mobile execution requires multiple devices or cloud sessions, with unique capabilities for each worker.
+
+## Test isolation
+
+WebdriverIO creates a session for each spec worker, and the startup hook returns the application to its home screen before each test. This does not erase persistent device or backend data. The included specs contain one independent test each; real projects should add API, database, or application-state cleanup when their scenarios create persistent data.
 
 ## Scope
 

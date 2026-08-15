@@ -27,6 +27,10 @@ class HomeScreen extends BaseScreen {
     return $('~Drag and Drop');
   }
 
+  async isDisplayed() {
+    return this.appMenu.isDisplayed();
+  }
+
   async openAlertDialogs() {
     await this.tap(this.appMenu);
     await this.tap(this.alertDialogsMenu);

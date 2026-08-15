@@ -1,23 +1,20 @@
 {
   "compilerOptions": {
-    "target": "ES2023",
+    "target": "ES2024",
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
+    "lib": ["ES2024"],
     "strict": true,
+    "noEmit": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
     "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
     "noImplicitOverride": true,
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
     "skipLibCheck": true,
-    "types": [
-      "node",
-      "@wdio/globals/types",
-      "@wdio/mocha-framework"
-    ]
+    "types": ["node", "@wdio/globals/types", "@wdio/mocha-framework"]
   },
-  "include": [
-    "config/**/*.ts",
-    "tests/**/*.ts",
-    "wdio.conf.ts"
-  ]
+  "include": ["config/**/*.ts", "tests/**/*.ts", "wdio.conf.ts"]
 }

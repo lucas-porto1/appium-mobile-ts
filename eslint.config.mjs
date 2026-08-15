@@ -1,4 +1,5 @@
 import eslint from '@eslint/js';
+import { configs as wdio } from 'eslint-plugin-wdio';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
@@ -26,5 +27,9 @@ export default tseslint.config(
         tsconfigRootDir: import.meta.dirname,
       },
     },
+  },
+  {
+    ...wdio['flat/recommended'],
+    files: ['tests/**/*.ts', 'wdio.conf.ts'],
   },
 );

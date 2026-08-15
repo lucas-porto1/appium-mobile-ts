@@ -4,7 +4,10 @@ import path from 'node:path';
 import { browser } from '@wdio/globals';
 
 function safeName(value: string) {
-  return value.replaceAll(/[^a-zA-Z0-9_-]+/g, '-').replaceAll(/^-|-$/g, '').toLowerCase();
+  return value
+    .replaceAll(/[^a-zA-Z0-9_-]+/g, '-')
+    .replaceAll(/^-|-$/g, '')
+    .toLowerCase();
 }
 
 export async function captureFailureArtifacts(testTitle: string) {
