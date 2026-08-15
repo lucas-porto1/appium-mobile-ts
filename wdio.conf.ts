@@ -1,5 +1,10 @@
 import path from 'node:path';
 
+import {
+  allureResultsDirectory,
+  generateAllureReport,
+  resetAllureReport,
+} from './config/allure-report.js';
 import { environment } from './config/environment.js';
 import { captureFailureArtifacts } from './tests/support/failure-artifacts.js';
 import { prepareApplication } from './tests/support/prepare-application.js';
@@ -61,6 +66,19 @@ export const config: WebdriverIO.Config = {
         outputFileFormat: ({ cid }) => `mobile-tests-${cid}.xml`,
       },
     ],
+    [
+      'allure',
+      {
+        outputDir: allureResultsDirectory,
+        disableWebdriverStepsReporting: true,
+        disableWebdriverScreenshotsReporting: false,
+        reportedEnvironmentVars: {
+          platform: 'Android',
+          device: environment.deviceName,
+          node: process.version,
+        },
+      },
+    ],
   ],
   mochaOpts: {
     ui: 'bdd',
@@ -68,6 +86,7 @@ export const config: WebdriverIO.Config = {
     forbidOnly: Boolean(process.env.CI),
     retries: process.env.CI ? 1 : 0,
   },
+  onPrepare: resetAllureReport,
   beforeTest: prepareApplication,
   afterTest: async (test, _context, { passed, retries }) => {
     if (!passed) {
@@ -80,4 +99,5 @@ export const config: WebdriverIO.Config = {
       );
     }
   },
+  onComplete: generateAllureReport,
 };

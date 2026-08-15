@@ -20,7 +20,7 @@ The project favors a familiar industry stack and a straightforward structure tha
 - Appium 3 with the UiAutomator2 driver
 - Mocha BDD test syntax
 - ESLint, Prettier, and TypeScript static checks
-- JUnit reports, screenshots, page source, Appium logs, and Android logcat evidence
+- Allure HTML and JUnit reports, screenshots, page source, Appium logs, and Android logcat evidence
 - GitHub Actions with a real Android emulator
 - Dependabot scheduled every six months
 
@@ -35,6 +35,7 @@ WebdriverIO is used as the Appium client and runner because it provides first-cl
 │   └── workflows/mobile-tests.yml
 ├── apps/                         # Local APKs; ignored by Git
 ├── config/
+│   ├── allure-report.ts          # HTML report lifecycle
 │   └── environment.ts            # Environment parsing and validation
 ├── reports/                      # Generated reports, logs, and failure evidence
 ├── scripts/
@@ -44,6 +45,7 @@ WebdriverIO is used as the Appium client and runner because it provides first-cl
 │   ├── screenobjects/            # Selectors and screen interactions
 │   ├── specs/                    # Business-readable test scenarios
 │   └── support/                  # Cross-cutting test support
+├── types/                         # Declarations for untyped tooling
 ├── .env.example
 ├── .prettierignore
 ├── .prettierrc.json
@@ -128,6 +130,18 @@ npm test
 
 The WebdriverIO Appium Service starts and stops the local Appium server automatically. Only the Android device or emulator needs to be running.
 
+Each run also generates an interactive Allure report under `reports/html`. Open it through a local web server:
+
+```bash
+npm run report:open
+```
+
+Regenerate it from the existing raw Allure results when needed:
+
+```bash
+npm run report:generate
+```
+
 Run one spec:
 
 ```bash
@@ -171,7 +185,7 @@ Keep `.env` local. Commit only `.env.example`, never credentials or cloud-device
 
 ## Reports and failure evidence
 
-Every execution prints a readable spec report and writes JUnit XML under `reports/junit`. WebdriverIO and Appium logs are stored under `reports`.
+Every execution prints a readable spec report, writes JUnit XML under `reports/junit`, and generates an interactive Allure HTML report under `reports/html`. WebdriverIO and Appium logs are also stored under `reports`.
 
 When a test fails, the framework also captures:
 
@@ -181,9 +195,15 @@ When a test fails, the framework also captures:
 
 CI retries a failed Mocha test once and emits a GitHub warning when it passes only after retry, making possible flakiness visible without hiding it.
 
+The latest report from the default branch is published at [lucas-porto1.github.io/appium-mobile-ts](https://lucas-porto1.github.io/appium-mobile-ts/), so it can be opened directly without downloading an artifact. GitHub Actions artifacts are ZIP files by design; this workflow retains them only when a run fails, for raw logs, screenshots, page source, and troubleshooting evidence.
+
 ## CI
 
-GitHub Actions installs the pinned Node runtime, dependencies, and verified APK; runs linting, formatting validation, and type checking; starts an Android API 35 emulator; and executes the tests. The startup hook brings the configured app to the foreground and clears known Android startup dialogs that can appear on a fresh emulator. Reports and failure evidence are uploaded as workflow artifacts.
+GitHub Actions installs the pinned Node runtime, dependencies, and verified APK; runs linting, formatting validation, and type checking; starts an Android API 35 emulator; and executes the tests. The startup hook brings the configured app to the foreground and clears known Android startup dialogs that can appear on a fresh emulator.
+
+After a push to the default branch, the workflow publishes the Allure HTML report to GitHub Pages and adds its direct URL to the deployment job summary. Pull requests do not overwrite the published report. Enable **Settings > Pages > Build and deployment > GitHub Actions** once when copying this template to a new repository.
+
+Reports can contain test data, screenshots, and technical details. Disable the Pages publishing job or use access-controlled reporting infrastructure before reusing this setup with sensitive client systems.
 
 No repository secret is required for the public ApiDemos application. Real projects should store cloud-device credentials and application secrets in GitHub Actions secrets and map them to environment variables in the workflow.
 

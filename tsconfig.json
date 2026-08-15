@@ -16,5 +16,5 @@
     "skipLibCheck": true,
     "types": ["node", "@wdio/globals/types", "@wdio/mocha-framework"]
   },
-  "include": ["config/**/*.ts", "tests/**/*.ts", "wdio.conf.ts"]
+  "include": ["config/**/*.ts", "tests/**/*.ts", "types/**/*.d.ts", "wdio.conf.ts"]
 }
