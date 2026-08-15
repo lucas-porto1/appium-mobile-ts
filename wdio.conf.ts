@@ -2,6 +2,7 @@ import path from 'node:path';
 
 import { environment } from './config/environment.js';
 import { captureFailureArtifacts } from './tests/support/failure-artifacts.js';
+import { prepareApplication } from './tests/support/prepare-application.js';
 
 const { hostname, path: serverPath, port, protocol } = environment.appiumServer;
 
@@ -20,7 +21,13 @@ export const config: WebdriverIO.Config = {
       'appium:deviceName': environment.deviceName,
       'appium:udid': environment.deviceUdid,
       'appium:app': environment.appPath,
+      'appium:appPackage': environment.appPackage,
+      'appium:appActivity': environment.appActivity,
+      'appium:appWaitActivity': environment.appActivity,
       'appium:autoGrantPermissions': true,
+      'appium:disableWindowAnimation': true,
+      'appium:forceAppLaunch': true,
+      'appium:noReset': false,
       'appium:newCommandTimeout': environment.newCommandTimeoutSeconds,
     },
   ],
@@ -60,6 +67,7 @@ export const config: WebdriverIO.Config = {
     timeout: 60_000,
     retries: process.env.CI ? 1 : 0,
   },
+  beforeTest: prepareApplication,
   afterTest: async (test, _context, { passed, retries }) => {
     if (!passed) {
       await captureFailureArtifacts(test.title);

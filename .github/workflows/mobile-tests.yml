@@ -23,6 +23,8 @@ jobs:
       ANDROID_DEVICE_NAME: GitHub Actions Android Emulator
       ANDROID_UDID: emulator-5554
       APP_PATH: apps/ApiDemos-debug.apk
+      ANDROID_APP_PACKAGE: io.appium.android.apis
+      ANDROID_APP_ACTIVITY: io.appium.android.apis.ApiDemos
       ELEMENT_TIMEOUT_SECONDS: 20
       NEW_COMMAND_TIMEOUT_SECONDS: 120
     steps:

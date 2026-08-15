@@ -38,6 +38,11 @@ export const environment = Object.freeze({
   deviceName: environmentVariable('ANDROID_DEVICE_NAME', 'Android Emulator'),
   deviceUdid: environmentVariable('ANDROID_UDID', 'emulator-5554'),
   appPath: path.resolve(environmentVariable('APP_PATH', 'apps/ApiDemos-debug.apk')),
+  appPackage: environmentVariable('ANDROID_APP_PACKAGE', 'io.appium.android.apis'),
+  appActivity: environmentVariable(
+    'ANDROID_APP_ACTIVITY',
+    'io.appium.android.apis.ApiDemos',
+  ),
   elementTimeoutMs: positiveNumber('ELEMENT_TIMEOUT_SECONDS', 20) * 1000,
   newCommandTimeoutSeconds: positiveNumber('NEW_COMMAND_TIMEOUT_SECONDS', 120),
 });

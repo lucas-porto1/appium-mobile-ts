@@ -143,6 +143,8 @@ Runtime values live in `.env` and are read by `config/environment.ts`:
 | `ANDROID_DEVICE_NAME` | Capability name for the target device | `Android Emulator` |
 | `ANDROID_UDID` | Exact device identifier from `adb devices` | `emulator-5554` |
 | `APP_PATH` | APK path relative to the project | `apps/ApiDemos-debug.apk` |
+| `ANDROID_APP_PACKAGE` | Android application package | `io.appium.android.apis` |
+| `ANDROID_APP_ACTIVITY` | Android launch activity | `io.appium.android.apis.ApiDemos` |
 | `ELEMENT_TIMEOUT_SECONDS` | Default element wait | `20` |
 | `NEW_COMMAND_TIMEOUT_SECONDS` | Appium idle session timeout | `120` |
 
@@ -162,7 +164,7 @@ CI retries a failed Mocha test once and emits a GitHub warning when it passes on
 
 ## CI
 
-GitHub Actions installs the pinned Node runtime, dependencies, and verified APK; runs lint and type checking; starts an Android API 35 emulator; and executes the tests. Reports and failure evidence are uploaded as workflow artifacts.
+GitHub Actions installs the pinned Node runtime, dependencies, and verified APK; runs lint and type checking; starts an Android API 35 emulator; and executes the tests. The startup hook brings the configured app to the foreground and clears known Android startup dialogs that can appear on a fresh emulator. Reports and failure evidence are uploaded as workflow artifacts.
 
 No repository secret is required for the public ApiDemos application. Real projects should store cloud-device credentials and application secrets in GitHub Actions secrets and map them to environment variables in the workflow.
 
