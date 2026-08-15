@@ -1,5 +1,7 @@
 # Appium Mobile TypeScript Reference
 
+[![Mobile Tests](https://github.com/lucas-porto1/appium-mobile-ts/actions/workflows/mobile-tests.yml/badge.svg?branch=main)](https://github.com/lucas-porto1/appium-mobile-ts/actions/workflows/mobile-tests.yml)
+
 A reusable Android mobile test automation template built with TypeScript, WebdriverIO, Appium, UiAutomator2, Mocha, and Screen Objects.
 
 The project favors a familiar industry stack and a straightforward structure that QA engineers can extend without carrying unnecessary framework code. It uses the official [Appium ApiDemos](https://github.com/appium/android-apidemos) application as its test target.
