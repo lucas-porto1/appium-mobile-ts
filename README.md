@@ -40,14 +40,16 @@ WebdriverIO is used as the Appium client and runner because it provides first-cl
 │   ├── allure-report.ts          # HTML report lifecycle
 │   └── environment.ts            # Environment parsing and validation
 ├── reports/                      # Generated reports, logs, and failure evidence
+├── screens/                      # Selectors and screen interactions
 ├── scripts/
 │   ├── download-demo-app.mjs
 │   └── run-mobile-tests-ci.sh
+├── support/
+│   ├── types/                    # Declarations for untyped tooling
+│   ├── failure-artifacts.ts      # Failure screenshots and page source
+│   └── prepare-application.ts    # Application startup synchronization
 ├── tests/
-│   ├── screenobjects/            # Selectors and screen interactions
-│   ├── specs/                    # Business-readable test scenarios
-│   └── support/                  # Cross-cutting test support
-├── types/                         # Declarations for untyped tooling
+│   └── *.spec.ts                 # Business-readable test scenarios
 ├── .env.example
 ├── .prettierignore
 ├── .prettierrc.json
@@ -58,7 +60,7 @@ WebdriverIO is used as the Appium client and runner because it provides first-cl
 └── wdio.conf.ts                  # Runner, device, Appium, retry, and report config
 ```
 
-Each feature normally receives one screen object and one spec. Selectors and interaction details stay in `screenobjects`; expectations and business intent stay in `specs`.
+Each feature normally receives one screen object and one spec. Selectors and interaction details stay in `screens`; expectations and business intent stay in the spec files under `tests`.
 
 ## Included scenarios
 
@@ -147,7 +149,7 @@ npm run report:generate
 Run one spec:
 
 ```bash
-npm run test:spec -- tests/specs/controls.spec.ts
+npm run test:spec -- tests/controls.spec.ts
 ```
 
 Run linting, formatting validation, and type checking without a device:

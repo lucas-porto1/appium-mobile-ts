@@ -6,14 +6,14 @@ import {
   resetAllureReport,
 } from './config/allure-report.js';
 import { environment } from './config/environment.js';
-import { captureFailureArtifacts } from './tests/support/failure-artifacts.js';
-import { prepareApplication } from './tests/support/prepare-application.js';
+import { captureFailureArtifacts } from './support/failure-artifacts.js';
+import { prepareApplication } from './support/prepare-application.js';
 
 const { hostname, path: serverPath, port, protocol } = environment.appiumServer;
 
 export const config: WebdriverIO.Config = {
   runner: 'local',
-  specs: ['./tests/specs/**/*.spec.ts'],
+  specs: ['./tests/**/*.spec.ts'],
   maxInstances: 1,
   protocol,
   hostname,

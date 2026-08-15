@@ -30,6 +30,6 @@ export default tseslint.config(
   },
   {
     ...wdio['flat/recommended'],
-    files: ['tests/**/*.ts', 'wdio.conf.ts'],
+    files: ['screens/**/*.ts', 'support/**/*.ts', 'tests/**/*.ts', 'wdio.conf.ts'],
   },
 );

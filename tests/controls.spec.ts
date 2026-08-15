@@ -1,8 +1,8 @@
 import { expect } from '@wdio/globals';
 import { describe, it } from 'mocha';
 
-import controlsScreen from '../screenobjects/controls.screen.js';
-import homeScreen from '../screenobjects/home.screen.js';
+import controlsScreen from '../screens/controls.screen.js';
+import homeScreen from '../screens/home.screen.js';
 
 describe('Controls', () => {
   it('fills a field and selects a checkbox', async () => {

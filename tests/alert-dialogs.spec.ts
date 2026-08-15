@@ -1,8 +1,8 @@
 import { expect } from '@wdio/globals';
 import { describe, it } from 'mocha';
 
-import alertDialogsScreen from '../screenobjects/alert-dialogs.screen.js';
-import homeScreen from '../screenobjects/home.screen.js';
+import alertDialogsScreen from '../screens/alert-dialogs.screen.js';
+import homeScreen from '../screens/home.screen.js';
 
 describe('Alert dialogs', () => {
   it('confirms a native Android alert', async () => {

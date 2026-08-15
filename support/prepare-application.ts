@@ -1,7 +1,7 @@
 import { $, browser } from '@wdio/globals';
 
-import { environment } from '../../config/environment.js';
-import homeScreen from '../screenobjects/home.screen.js';
+import { environment } from '../config/environment.js';
+import homeScreen from '../screens/home.screen.js';
 
 export async function prepareApplication() {
   await browser.launchApp({ appId: environment.appPackage });
