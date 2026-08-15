@@ -95,7 +95,7 @@ jobs:
     steps:
       - name: Deploy report to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
       - name: Add report link to the job summary
         env:
           REPORT_URL: ${{ steps.deployment.outputs.page_url }}
