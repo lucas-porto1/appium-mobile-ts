@@ -1,0 +1,74 @@
+import path from 'node:path';
+
+import { environment } from './config/environment.js';
+import { captureFailureArtifacts } from './tests/support/failure-artifacts.js';
+
+const { hostname, path: serverPath, port, protocol } = environment.appiumServer;
+
+export const config: WebdriverIO.Config = {
+  runner: 'local',
+  specs: ['./tests/specs/**/*.e2e.ts'],
+  maxInstances: 1,
+  protocol,
+  hostname,
+  port,
+  path: serverPath,
+  capabilities: [
+    {
+      platformName: 'Android',
+      'appium:automationName': 'UiAutomator2',
+      'appium:deviceName': environment.deviceName,
+      'appium:udid': environment.deviceUdid,
+      'appium:app': environment.appPath,
+      'appium:autoGrantPermissions': true,
+      'appium:newCommandTimeout': environment.newCommandTimeoutSeconds,
+    },
+  ],
+  logLevel: 'warn',
+  outputDir: path.resolve('reports', 'wdio'),
+  bail: 0,
+  waitforTimeout: environment.elementTimeoutMs,
+  connectionRetryTimeout: 120_000,
+  connectionRetryCount: 1,
+  services: [
+    [
+      'appium',
+      {
+        logPath: path.resolve('reports', 'appium'),
+        args: {
+          address: hostname,
+          port,
+          basePath: serverPath,
+          logTimestamp: true,
+        },
+      },
+    ],
+  ],
+  framework: 'mocha',
+  reporters: [
+    'spec',
+    [
+      'junit',
+      {
+        outputDir: path.resolve('reports', 'junit'),
+        outputFileFormat: ({ cid }) => `mobile-tests-${cid}.xml`,
+      },
+    ],
+  ],
+  mochaOpts: {
+    ui: 'bdd',
+    timeout: 60_000,
+    retries: process.env.CI ? 1 : 0,
+  },
+  afterTest: async (test, _context, { passed, retries }) => {
+    if (!passed) {
+      await captureFailureArtifacts(test.title);
+    }
+
+    if (passed && retries.attempts > 0 && process.env.CI) {
+      console.warn(
+        `::warning title=Flaky mobile test detected::${test.title} passed only after retry.`,
+      );
+    }
+  },
+};

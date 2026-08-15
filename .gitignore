@@ -1,0 +1,10 @@
+node_modules/
+.appium/
+.env
+apps/*.apk
+reports/*
+!reports/.gitkeep
+appium*.log
+.idea/
+.vscode/
+.DS_Store
