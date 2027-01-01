@@ -26,7 +26,7 @@
     "@eslint/js": "^10.0.1",
     "@types/mocha": "^10.0.10",
     "@types/node": "^24.13.3",
-    "@wdio/allure-reporter": "^9.30.1",
+    "@wdio/allure-reporter": "^10.2.0",
     "@wdio/appium-service": "^9.30.1",
     "@wdio/cli": "^9.30.1",
     "@wdio/globals": "^9.29.1",
